@@ -124,10 +124,3 @@ print("static_prepare: ready")
 (app / "page.tsx").write_text(
     'export { default, generateMetadata } from "./landing/page";\n'
 )
-
-# "/" only redirects to /landing (corporate_sdk home). A static export can't
-# send a redirect (it ships Next's error shell and hops in the browser), so
-# serve the landing page itself at "/".
-(app / "page.tsx").write_text(
-    'export { default, generateMetadata } from "./landing/page";\n'
-)
