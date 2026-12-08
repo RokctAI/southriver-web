@@ -117,3 +117,17 @@ tog = root / "components/custom/language-toggle.tsx"
 if tog.exists():
     edit(tog, "startTransition(() => router.refresh());", "window.location.reload();")
 print("static_prepare: ready")
+
+# "/" only redirects to /landing (corporate_sdk home). A static export can't
+# send a redirect, so it ships Next's error shell with a client-side hop, and
+# the server showed a bare "South River" header. Serve the landing page at "/".
+(app / "page.tsx").write_text(
+    'export { default, generateMetadata } from "./landing/page";\n'
+)
+
+# "/" only redirects to /landing (corporate_sdk home). A static export can't
+# send a redirect (it ships Next's error shell and hops in the browser), so
+# serve the landing page itself at "/".
+(app / "page.tsx").write_text(
+    'export { default, generateMetadata } from "./landing/page";\n'
+)

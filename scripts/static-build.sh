@@ -20,6 +20,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bash scripts/compose.sh
+# The page reads data/ through lib/site-data/generated.ts. `npx next build` below skips the
+# npm prebuild that writes it, so without this the export shows the bare backend-mode shell.
+node lib/site-data/generate.mjs
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 # A throwaway copy, so the composed tree in the repo is never changed.
