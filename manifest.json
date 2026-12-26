@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repo": "RokctAI/southriver-web",
-  "commit": "8ab43a60e7bd510ba80434757fd433c4256f8310",
-  "taken_at": "2026-12-26T12:15:06Z",
-  "dir": "shots/8ab43a60e7bd510ba80434757fd433c4256f8310",
+  "commit": "1ff803064e2dcf02e0163740eeafce397c95bc58",
+  "taken_at": "2026-12-26T14:00:55Z",
+  "dir": "shots/1ff803064e2dcf02e0163740eeafce397c95bc58",
   "files": {
     "desktop-light.webp": {
       "width": 1200,
